@@ -1,6 +1,6 @@
 ---
 name: pixelcore
-description: "Builds pixel-art scenes, games, films and seamless loops, stills, posters, UI screens and animated characters that are lit, layered and alive, on a bundled zero-dependency WebGL2 engine. Works for any subject from whatever the user brings (words alone, a photo, a painting, pixel art, a sketch, a screenshot of their own game, a clip), at any frame size. Composes everything from general primitives: depth planes; surfaces with a shape, a form and a material; computed 2D light with shadows, occlusion, reflections, gloss, haze and glow; motion operators for any painted shape. Procedural, no sprite sheets. Ships Node scripts for planning from a reference, capture, timed look rounds and recording. Use when the user asks for pixel art, retro or 16-bit visuals, a 2D game, side-scroller, platformer or top-down game, a pixel animation, walk cycle or creature, a parallax scene, 2D lighting, a pixel GIF, loop or wallpaper, or a pixel menu or HUD, even with no engine named. Not for vector, 3D or photoreal art."
+description: "Builds pixel-art scenes, games, films and seamless loops, stills, posters, UI screens and animated characters that are lit, layered and alive, on a bundled zero-dependency WebGL2 engine. Works for any subject from whatever the user brings (words alone, a photo, a painting, pixel art, a sketch, a screenshot of their own game, a clip), at any frame size. Composes everything from general primitives: depth planes; surfaces with a shape, a form and a material; computed 2D light with shadows, occlusion, reflections, gloss, haze and glow; motion operators for any painted shape. Procedural, no sprite sheets. Includes a matching brush for editable scenes, plus planning, capture and recording tools. Use when the user asks for pixel art, retro or 16-bit visuals, a 2D game, side-scroller, platformer or top-down game, a pixel animation, walk cycle or creature, a parallax scene, 2D lighting, a pixel GIF, loop or wallpaper, or a pixel menu or HUD, even with no engine named. Not for vector, 3D or photoreal art."
 license: MIT
 metadata:
   version: "0.1.0"
@@ -115,6 +115,7 @@ user's brief file untouched. Read before the first frame, besides `references/pr
 
 | deliverable | then read |
 |---|---|
+| editable scene, local painting or repeating brush strokes | [Matching brush](references/matching-brush.md). Add the editor to the project and expose the visible features from its renderer. |
 | still, poster | `references/surfaces.md`; `references/light.md` (the model, Lighting a scene from scratch, the operator sections) |
 | loop, film | the still's list + `references/motion.md`; `references/formats.md` (Loop and film); `references/sound.md` (Films and loops) |
 | game | the still's list + `references/motion.md`; `references/formats.md` (Game); `references/framework.md` (§5 Per-frame drawing; §10.5 A level with a working hero) |

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-mode="editor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel editor</title>
+  <link rel="stylesheet" href="./mukta.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <section aria-label="Artwork preview">
+    <div class="stage">
+      <canvas id="art" aria-label="Paint a stroke on the artwork"></canvas>
+    </div>
+    <div class="transport">
+      <button id="play">Play</button>
+      <input type="range" id="time" aria-label="Animation frame" value="0" min="0">
+      <output id="clock" for="time"></output>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="edit-heading">
+    <div class="panel-heading">
+      <h1 id="edit-heading">edit</h1>
+      <div class="history"><button id="undo">Undo</button><button id="redo">Redo</button></div>
+    </div>
+    <div class="settings">
+      <div class="setting"><label for="ink">Paint color</label>
+        <div class="value"><input type="color" id="ink" value="#f8bc55"><output id="hex" for="ink"></output></div>
+      </div>
+      <div class="setting"><label for="size">Brush size</label>
+        <div class="value"><input type="range" id="size" min="1" max="16" value="1"><output id="diameter" for="size"></output></div>
+      </div>
+      <div class="setting"><label for="strength">Paint opacity</label>
+        <div class="value"><input type="range" id="strength" min="1" max="100" value="85"><output id="percent" for="strength"></output></div>
+      </div>
+    </div>
+    <div class="detected"><span>Detected form</span><strong id="target" aria-live="polite">Draw on the artwork</strong><output id="count"></output></div>
+    <div class="brush-actions"><button id="one" disabled>Apply local</button><button id="apply" class="primary" disabled>Preview matches</button><button id="back" hidden>Back to drawing</button><button id="discard" hidden>Discard</button></div>
+    <p id="status" role="status"></p>
+    <div class="saved"><h2>Saved marks</h2><div id="rules"></div></div>
+  </section>
+
+  <footer>
+    <select id="scene" aria-label="Choose artwork"></select>
+    <div class="files"><button id="save">Save editable HTML</button><button id="export">Export artwork</button></div>
+  </footer>
+</main>
+<script id="recipe" type="application/json">{"rules":{}}</script>
+<script type="module" src="./editor.js"></script>
+<script type="module" src="./pan.js"></script>
+<!--
+MIT License
+
+Copyright (c) 2026 Shikhar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>
