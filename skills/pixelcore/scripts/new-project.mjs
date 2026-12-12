@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
-import { parseArgs, runMain, UsageError } from './lib/cli.mjs';
+import { fileURLToPath } from 'node:url';
+import { parseArgs, runMain, UsageError, isEntry } from './lib/cli.mjs';
 
 const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_DIR = path.dirname(SCRIPTS_DIR);
@@ -211,4 +211,4 @@ next steps (this project's port is ${port}, ${why}: every script reads PX_PORT, 
   return 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('new-project', main);
+if (isEntry(import.meta.url)) runMain('new-project', main);

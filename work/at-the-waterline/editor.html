@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>At the Waterline · Crest editor</title><link rel="stylesheet" href="./editor.css"></head>
+<body><header><div class="brand"><i aria-hidden="true"></i>Pixelcore <span>Studio</span></div><div class="actions"><button id="save">Save editable HTML</button><button id="export" class="dark">Export artwork ↗</button></div></header>
+<main><h1>At the Waterline</h1><div class="layout"><section aria-label="Beach preview"><div class="mat"><canvas id="art" width="400" height="400" tabindex="0" aria-label="Beach with moving whitecaps. Click or drag over a bright breaking crest to sample it."></canvas></div><div class="transport"><button id="play">Play</button><input id="time" aria-label="Animation frame" type="range" min="0" max="383" value="0"><output id="clock">0.0 / 32 s</output></div></section>
+<aside><div class="heading"><h2>Crest brush</h2><div><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button></div></div>
+<p>Brush a bright edge on a breaking wave, then preview the same color on other crests.</p>
+<label class="row" for="ink">Highlight color <span><output id="hex"></output> <input id="ink" type="color" value="#f8bc55"></span></label>
+<label class="row" for="strength">Tint strength <output id="percent"></output></label><input id="strength" type="range" min="1" max="100" step="1" value="85">
+<label class="row" for="guide">Show eligible crests <input id="guide" type="checkbox"></label>
+<button id="example" class="link">Select an example crest</button>
+<hr><div id="status" role="status">Ready to sample a crest.</div><button class="primary" id="next" disabled>Preview matching crests</button><button id="discard" hidden>Discard sample</button>
+<div id="rule" hidden><hr><small>Applied rule</small><div class="row"><span><i id="chip"></i>Bright breaking crests</span><button id="edit">Edit</button></div><button id="remove" class="link">Remove rule</button></div>
+</aside></div></main><script id="recipe" type="application/json">{"version":1,"rules":[]}</script><script type="module" src="./editor.js"></script><!-- LICENSE --></body></html>

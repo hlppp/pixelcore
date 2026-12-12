@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { parseArgs, num, runMain, UsageError } from './lib/cli.mjs';
+import { parseArgs, num, runMain, UsageError, isEntry } from './lib/cli.mjs';
 
 const HELP = `node-run — run a page's main module in Node (no browser, no GPU): bake times, stepping, state, hang stacks
 
@@ -182,4 +182,4 @@ async function main() {
   return 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('node-run', main);
+if (isEntry(import.meta.url)) runMain('node-run', main);

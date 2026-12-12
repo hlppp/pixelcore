@@ -6,8 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
-import { parseArgs, runMain, UsageError, fmtBytes } from './lib/cli.mjs';
+import { parseArgs, runMain, UsageError, fmtBytes, isEntry } from './lib/cli.mjs';
 import { ffmpegBin } from './lib/ffmpeg.mjs';
 
 const HELP = `build-single — one self-contained HTML file from a project's index.html + ES modules
@@ -255,4 +254,4 @@ async function main() {
   return 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('build-single', main);
+if (isEntry(import.meta.url)) runMain('build-single', main);
