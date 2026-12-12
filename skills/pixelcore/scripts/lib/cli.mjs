@@ -1,21 +1,6 @@
 // @ts-check
 // Tiny shared CLI helpers for the pixelcore scripts (Node built-ins only).
 
-import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
-/**
- * True when the module at `metaUrl` is the script Node was asked to run. Compares real paths, so a script still
- * runs when it is reached through a symlink (for example a skill folder linked into ~/.claude/skills).
- * @param {string} metaUrl import.meta.url of the calling module
- */
-export function isEntry(metaUrl) {
-  const arg = process.argv[1];
-  if (!arg) return false;
-  try { return fs.realpathSync(fileURLToPath(metaUrl)) === fs.realpathSync(arg); }
-  catch { return false; }
-}
-
 /**
  * Parse argv into positionals and options. `--k v`, `--k=v`, boolean flags listed in `bools`, `-h` = --help.
  * Repeatable options listed in `multi` collect into arrays. Options in `optional` take a value only when the next

@@ -5,7 +5,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseArgs, parseSize, runMain, UsageError, isEntry } from './lib/cli.mjs';
+import { pathToFileURL } from 'node:url';
+import { parseArgs, parseSize, runMain, UsageError } from './lib/cli.mjs';
 import { loadImage, resizeBox, resizeNearest, saveImage, createImage, imageToOklab } from './lib/image.mjs';
 import { unitSize, analysisSize } from './lib/frame.mjs';
 export { unitSize, analysisSize };
@@ -803,4 +804,4 @@ async function main() {
   return failed && opt.fail !== false ? 1 : 0;
 }
 
-if (isEntry(import.meta.url)) runMain('look', main);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('look', main);

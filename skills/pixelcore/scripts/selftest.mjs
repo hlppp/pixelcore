@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { parseArgs, runMain, isEntry } from './lib/cli.mjs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { parseArgs, runMain } from './lib/cli.mjs';
 import { launch, findChrome } from './harness.mjs';
 import { startServer } from './serve.mjs';
 import { decodePNG, encodePNG } from './lib/png.mjs';
@@ -126,4 +126,4 @@ async function main() {
   return fails ? 1 : 0;
 }
 
-if (isEntry(import.meta.url)) runMain('selftest', main);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('selftest', main);

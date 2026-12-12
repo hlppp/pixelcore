@@ -1,5 +1,0 @@
-Deliverable: a 400 × 400 pixel square HTML animation. A fixed orthographic camera looks down at about 45 degrees. No horizon. A 32-second loop. Scale: 20 px for an adult, 45 px for a sunshade, 1–3 px for foam.
-Anchor: the verbal brief. The shore runs from the lower left to the upper right. Deep water opens out on the upper left. Left foreground parasol, open sand for paddle ball, right foreground sandcastle. The far parasol is turquoise.
-Water: bands of shoaling depth, moving rows of crests, broken foam and transparent green run-up over wet sand. The sea occupies just under half the image. The high-left sun casts short shadows toward the lower right.
-Movement: four repeating swash cycles over 32 seconds, travelling breakers, two walkers crossing the frame with offset gaits, two paddle players exchanging one airborne ball with a ground shadow, a child digging and a paddler floating. All time wraps to 32 seconds.
-Verify the curve of the surf, canopy and people silhouettes, near and far readability, ball at both hands, full loop closure and offline playback.

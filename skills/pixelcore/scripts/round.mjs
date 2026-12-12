@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { parseArgs, num, parseXY, runMain, UsageError, isEntry } from './lib/cli.mjs';
+import { parseArgs, num, parseXY, runMain, UsageError } from './lib/cli.mjs';
 import { createImage, loadImage, saveImage, crop, resizeNearest, resizeBox, blit, drawText, FONT_H } from './lib/image.mjs';
 import { decodePNG } from './lib/png.mjs';
 import { pixelScale, decimate, prep, lookStats, lightStats, depthZ, FLAT_LIGHT, bandsFromLayers, bandsFromDepth, bandMap, planeChecks, planeHints, valueStructure, valueGate } from './look.mjs';
@@ -2130,4 +2130,4 @@ function vs(v) { return { dark: +v.dark.toFixed(2), p5: v.p5, p50: v.p50, p95: v
 /** @param {number} v */
 function f2(v) { return Number.isFinite(v) ? (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2)) : '–'; }
 
-if (isEntry(import.meta.url)) runMain('round', main);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) runMain('round', main);

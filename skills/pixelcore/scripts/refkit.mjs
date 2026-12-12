@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import {
   loadImage, saveImage, createImage, crop, resizeNearest, resizeBox, fitImage, blit, fillRect,
   drawText, textWidth, parseColor, toHex, rgbToOklab, imageToOklab, FONT_H, FONT_W,
@@ -16,7 +17,6 @@ import { analyzeGrid, edgeProfiles, phaseAt } from './lib/grid.mjs';
 import { ffmpegBin } from './lib/ffmpeg.mjs';
 import { regionRead, regionCompare, objectRepetition, stampedObjects, figureRead, REGION } from './lib/region.mjs';
 import { unitSize, gridFor, areaSize } from './lib/frame.mjs';
-import { isEntry } from './lib/cli.mjs';
 
 const HELP = `refkit — image analysis for pixel-art references and game screenshots (zero dependencies)
 
@@ -1040,6 +1040,6 @@ function main() {
   } catch (e) { oops(e); }
 }
 
-if (isEntry(import.meta.url)) main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();
 
 export { makeSheet, downsample, regionRead };

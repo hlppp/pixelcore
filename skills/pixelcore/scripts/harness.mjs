@@ -28,7 +28,6 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { framesOf, busyMessage, isNoResponse } from './lib/busy.mjs';
 import { rootHash } from './serve.mjs';
-import { isEntry } from './lib/cli.mjs';
 
 const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROFILE_PREFIX = 'pixelcore-harness-';
@@ -1228,6 +1227,6 @@ async function cli() {
   return code;
 }
 
-if (isEntry(import.meta.url)) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   cli().then((code) => process.exit(code ?? 0), (e) => { console.error(`[harness] fatal: ${e.stack || e}`); process.exit(1); });
 }
